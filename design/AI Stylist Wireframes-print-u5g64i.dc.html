@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style data-omelette-print-defaults>
+@media print {
+  @page { margin: 0.5in; }
+  h1, h2, h3, h4, h5, h6 { break-after: avoid; }
+  figure, table, pre, blockquote, img, svg, tr, [class~="card" i] { break-inside: avoid; }
+  img, svg { max-width: 100%; }
+  p { orphans: 3; widows: 3; }
+}
+</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<meta name="design_doc_mode" content="canvas">
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&amp;family=Caveat:wght@500;700&amp;family=Prata&amp;family=Karla:wght@400;500;600;700&amp;family=Space+Mono&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f0eee9;font-family:'Patrick Hand',system-ui,sans-serif;color:#1a1a1a}
+.dv-turn{padding:40px 44px 32px;border-bottom:1px solid rgba(0,0,0,.08);scroll-margin-top:16px}
+.dv-thd{display:flex;align-items:baseline;gap:10px;margin:0 0 20px}
+.dv-tid{font:600 10px ui-monospace,Menlo,monospace;padding:3px 7px;background:#1a1a1a;color:#fff;border-radius:4px;text-decoration:none}
+.dv-tname{font:600 13px/1.2 system-ui,sans-serif;color:#1a1a1a}
+.dv-opts{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start;margin-bottom:8px}
+.dv-opt{flex:none;display:flex;flex-direction:column;gap:9px;scroll-margin-top:16px}
+.dv-oid{font:600 10.5px ui-monospace,Menlo,monospace;padding:3px 7px;background:rgba(0,0,0,.08);color:#1a1a1a;border-radius:5px;text-decoration:none}
+.dv-olabel{display:flex;align-items:baseline;gap:8px;font:400 12px/1.3 system-ui,sans-serif;color:rgba(0,0,0,.55)}
+.dv-opt:target .dv-oid{background:#2a78d6;color:#fff}
+.dv-next{margin:22px 0 0;font:12px/1.5 system-ui,sans-serif;color:rgba(0,0,0,.5)}
+.dv-group{width:100%;font:700 18px 'Caveat',cursive;color:rgba(0,0,0,.65);margin:18px 0 2px;border-bottom:2px dashed rgba(0,0,0,.15);padding-bottom:4px}
+.ph{width:300px;height:610px;background:#fff;border:2px solid #1a1a1a;border-radius:26px 24px 27px 25px;box-shadow:3px 3px 0 rgba(0,0,0,.12);display:flex;flex-direction:column;overflow:hidden;font-size:15px;line-height:1.25}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:2px solid #1a1a1a;font-size:17px;flex:none}
+.tab{display:flex;border-top:2px solid #1a1a1a;flex:none;margin-top:auto}
+.tab div{flex:1;text-align:center;padding:9px 0 11px;font-size:13px;border-right:1px dashed rgba(0,0,0,.2)}
+.tab div:last-child{border-right:none}
+.sk{background:repeating-linear-gradient(45deg,#fff,#fff 7px,#ececec 7px,#ececec 9px);border:1.5px solid #1a1a1a;border-radius:6px 5px 7px 5px;display:flex;align-items:center;justify-content:center;color:rgba(0,0,0,.5);font:12px ui-monospace,Menlo,monospace;text-align:center;padding:4px}
+.chip{display:inline-flex;align-items:center;border:1.5px solid #1a1a1a;border-radius:99px;padding:3px 11px;font-size:13px;background:#fff}
+.chip.on{background:#1a1a1a;color:#fff}
+.btn{border:2px solid #1a1a1a;border-radius:10px 9px 11px 9px;text-align:center;padding:9px 0;font-size:16px;background:#fff}
+.btn.pri{background:#1a1a1a;color:#fff}
+.cap{font:500 15px 'Caveat',cursive;color:#c05a2e}
+.note{font:500 14px 'Caveat',cursive;color:rgba(0,0,0,.55);max-width:300px}
+.hp{width:390px;height:820px;background:#FBF4F1;border-radius:44px;border:1px solid rgba(92,74,74,.14);box-shadow:0 30px 60px -24px rgba(92,74,74,.32);overflow:hidden;display:flex;flex-direction:column;font-family:'Karla',sans-serif;color:#5C4A4A;font-size:15px;line-height:1.35}
+.hsb{display:flex;justify-content:space-between;align-items:center;padding:16px 28px 6px;font:600 14px 'Karla',sans-serif;flex:none}
+.hsk{background:repeating-linear-gradient(45deg,#F5E9E6,#F5E9E6 9px,#EEDCD8 9px,#EEDCD8 11px);border-radius:14px;display:flex;align-items:center;justify-content:center;text-align:center;font:11px 'Space Mono',monospace;color:rgba(92,74,74,.55);padding:6px}
+.htab{display:flex;flex:none;margin-top:auto;border-top:1px solid rgba(92,74,74,.1);background:#FFFCFA;padding:10px 8px 22px}
+.htab div{flex:1;text-align:center;font:600 12px 'Karla',sans-serif;color:rgba(92,74,74,.42);display:flex;flex-direction:column;gap:5px;align-items:center}
+.htab div.on{color:#5C4A4A}
+.hdot{width:22px;height:22px;border-radius:8px;border:2px solid currentColor}
+.htab div.on .hdot{background:#EFC2CD;border-color:#5C4A4A}
+.hchip{display:inline-flex;align-items:center;gap:5px;border:1.5px solid #5C4A4A;border-radius:99px;padding:6px 14px;font:500 13px 'Karla',sans-serif;background:#FFFCFA}
+.hchip.on{background:#5C4A4A;color:#FBF4F1}
+.hchip.ac{background:#EFC2CD;border-color:#5C4A4A}
+.hbtn{border:2px solid #5C4A4A;border-radius:16px;text-align:center;padding:15px 0;font:600 16px 'Karla',sans-serif;background:#FFFCFA}
+.hbtn.pri{background:#5C4A4A;color:#EFC2CD}
+.hbtn.ac{background:#EFC2CD}
+.hh{font-family:'Prata',serif;font-weight:400;letter-spacing:.2px}
+</style>
+</helmet>
+
+<section class="dv-turn" id="t3">
+<div class="dv-thd"><a class="dv-tid" href="#t3">3</a><span class="dv-tname">Hi-fi continued — supporting screens for the <a class="dv-oid" href="#2d">2d</a> loop</span></div>
+<div class="dv-opts">
+
+  <div class="dv-opt" id="3a">
+    <div class="dv-olabel"><a class="dv-oid" href="#3a">3a</a>Swap sheet — tapping ↻ on a slot in <a class="dv-oid" href="#2d">2d</a></div>
+    <div class="hp" style="position:relative">
+      <div style="position:absolute;inset:0;background:rgba(92,74,74,.45)"></div>
+      <div class="hsb"><span>9:41</span><span>●●● ▲ ▮</span></div>
+      <div style="padding:12px 24px 0"><div class="hh" style="font-size:24px">Style me</div></div>
+      <div style="position:absolute;left:0;right:0;bottom:0;background:#FBF4F1;border-radius:28px 28px 0 0;padding:14px 24px 30px;display:flex;flex-direction:column;gap:14px">
+        <div style="width:44px;height:5px;border-radius:99px;background:rgba(92,74,74,.2);margin:0 auto"></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline">
+          <div class="hh" style="font-size:17px">Swap the top</div>
+          <span style="font:500 12px 'Space Mono',monospace;color:rgba(92,74,74,.5)">ranked by match</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+          <div style="display:flex;flex-direction:column;gap:6px"><div class="hsk" style="height:104px;border:2px solid #5C4A4A">striped shirt</div><span class="hchip ac" style="font:500 11px 'Space Mono',monospace;padding:3px 9px;align-self:center">91%</span></div>
+          <div style="display:flex;flex-direction:column;gap:6px"><div class="hsk" style="height:104px">crop knit</div><span class="hchip" style="font:500 11px 'Space Mono',monospace;padding:3px 9px;align-self:center">84%</span></div>
+          <div style="display:flex;flex-direction:column;gap:6px"><div class="hsk" style="height:104px">white tee</div><span class="hchip" style="font:500 11px 'Space Mono',monospace;padding:3px 9px;align-self:center">78%</span></div>
+          <div style="display:flex;flex-direction:column;gap:6px"><div class="hsk" style="height:104px">denim jacket</div><span class="hchip" style="font:500 11px 'Space Mono',monospace;padding:3px 9px;align-self:center">71%</span></div>
+          <div style="display:flex;flex-direction:column;gap:6px"><div class="hsk" style="height:104px">navy hoodie</div><span class="hchip" style="font:500 11px 'Space Mono',monospace;padding:3px 9px;align-self:center">on now</span></div>
+          <div style="display:flex;flex-direction:column;gap:6px"><div class="hsk" style="height:104px;border-style:dashed;background:none">browse all →</div></div>
+        </div>
+        <div class="hbtn pri">Use striped shirt</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dv-opt" id="3b">
+    <div class="dv-olabel"><a class="dv-oid" href="#3b">3b</a>Item detail — AI tags + looks featuring it</div>
+    <div class="hp">
+      <div class="hsb"><span>9:41</span><span>●●● ▲ ▮</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 24px 0">
+        <span style="font-size:20px">←</span>
+        <span class="hh" style="font-size:15px">Navy hoodie</span>
+        <span style="font-size:18px">⋯</span>
+      </div>
+      <div style="padding:16px 24px 0">
+        <div class="hsk" style="height:230px;border:2px solid #5C4A4A;font-size:12px">item photo — auto cutout on cream</div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;padding:14px 24px 0">
+        <span class="hchip on">top</span><span class="hchip on">navy</span><span class="hchip on">hoodie</span><span class="hchip on">oversized</span><span class="hchip">✎</span>
+      </div>
+      <div style="display:flex;gap:16px;padding:14px 24px 0;font:500 12px 'Space Mono',monospace;color:rgba(92,74,74,.5)">
+        <span>worn 12×</span><span>last: 4 days ago</span>
+      </div>
+      <div style="flex:1;padding:18px 0 0 24px;overflow:hidden">
+        <div class="hh" style="font-size:15px">In 4 saved looks</div>
+        <div style="display:flex;gap:10px;margin-top:10px">
+          <div style="width:96px;border:1.5px solid #5C4A4A;border-radius:14px;padding:6px;display:flex;flex-direction:column;gap:4px;background:#FFFCFA"><div class="hsk" style="height:34px;border-radius:8px"></div><div class="hsk" style="height:34px;border-radius:8px"></div><div class="hsk" style="height:26px;border-radius:8px"></div></div>
+          <div style="width:96px;border:1.5px solid rgba(92,74,74,.25);border-radius:14px;padding:6px;display:flex;flex-direction:column;gap:4px;background:#FFFCFA"><div class="hsk" style="height:34px;border-radius:8px"></div><div class="hsk" style="height:34px;border-radius:8px"></div><div class="hsk" style="height:26px;border-radius:8px"></div></div>
+          <div style="width:96px;border:1.5px solid rgba(92,74,74,.25);border-radius:14px;padding:6px;display:flex;flex-direction:column;gap:4px;background:#FFFCFA"><div class="hsk" style="height:34px;border-radius:8px"></div><div class="hsk" style="height:34px;border-radius:8px"></div><div class="hsk" style="height:26px;border-radius:8px"></div></div>
+        </div>
+      </div>
+      <div style="padding:14px 24px 26px"><div class="hbtn ac">Build a look around this</div></div>
+    </div>
+  </div>
+
+  <div class="dv-opt" id="3c">
+    <div class="dv-olabel"><a class="dv-oid" href="#3c">3c</a>Saved looks — the ♥ library</div>
+    <div class="hp">
+      <div class="hsb"><span>9:41</span><span>●●● ▲ ▮</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;padding:14px 24px 0">
+        <div>
+          <div class="hh" style="font-size:26px">Saved looks</div>
+          <div style="font:500 12px 'Space Mono',monospace;color:rgba(92,74,74,.5);margin-top:3px">17 looks</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;padding:14px 24px 0;flex-wrap:wrap">
+        <span class="hchip on">All</span><span class="hchip">Worn</span><span class="hchip">Never worn</span>
+      </div>
+      <div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px 24px 0;align-content:start;overflow:hidden">
+        <div style="border:2px solid #5C4A4A;border-radius:16px;padding:8px;background:#FFFCFA;display:flex;flex-direction:column;gap:5px">
+          <div class="hsk" style="height:44px;border-radius:9px">top</div><div class="hsk" style="height:44px;border-radius:9px">bottom</div><div class="hsk" style="height:32px;border-radius:9px">shoes</div>
+          <div style="display:flex;justify-content:space-between;font:500 11px 'Space Mono',monospace;color:rgba(92,74,74,.55);padding:2px 2px 0"><span>Sat brunch</span><span>♥</span></div>
+        </div>
+        <div style="border:1.5px solid rgba(92,74,74,.25);border-radius:16px;padding:8px;background:#FFFCFA;display:flex;flex-direction:column;gap:5px">
+          <div class="hsk" style="height:44px;border-radius:9px">top</div><div class="hsk" style="height:44px;border-radius:9px">bottom</div><div class="hsk" style="height:32px;border-radius:9px">shoes</div>
+          <div style="display:flex;justify-content:space-between;font:500 11px 'Space Mono',monospace;color:rgba(92,74,74,.55);padding:2px 2px 0"><span>Campus fit</span><span>♥</span></div>
+        </div>
+        <div style="border:1.5px solid rgba(92,74,74,.25);border-radius:16px;padding:8px;background:#FFFCFA;display:flex;flex-direction:column;gap:5px">
+          <div class="hsk" style="height:44px;border-radius:9px">top</div><div class="hsk" style="height:44px;border-radius:9px">bottom</div><div class="hsk" style="height:32px;border-radius:9px">shoes</div>
+          <div style="display:flex;justify-content:space-between;font:500 11px 'Space Mono',monospace;color:rgba(92,74,74,.55);padding:2px 2px 0"><span>Night out</span><span>♥</span></div>
+        </div>
+        <div style="border:1.5px dashed rgba(92,74,74,.3);border-radius:16px;display:flex;align-items:center;justify-content:center;color:rgba(92,74,74,.45);font-size:13px;min-height:150px">＋ new look</div>
+      </div>
+      <div class="htab">
+        <div><span class="hdot"></span>Closet</div>
+        <div><span class="hdot"></span>Style me</div>
+        <div><span class="hdot"></span>Feed</div>
+        <div class="on"><span class="hdot"></span>Me</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+<p class="dv-next">Try next: “make the whole flow an interactive prototype” · “try a dark luxury vibe on these” · “add batch-import review from <a class="dv-oid" href="#1d">1d</a> in hi-fi”</p>
+</section>
+
+<section class="dv-turn" id="t2">
+<div class="dv-thd"><a class="dv-tid" href="#t2">2</a><span class="dv-tname">Hi-fi — picks from turn 1: <a class="dv-oid" href="#1a">1a</a> <a class="dv-oid" href="#1c">1c</a> <a class="dv-oid" href="#1f">1f</a> <a class="dv-oid" href="#1h">1h</a> <a class="dv-oid" href="#1k">1k</a> <a class="dv-oid" href="#1m">1m</a> · cream / cocoa / dusty rose</span></div>
+<div class="dv-opts">
+
+  <div class="dv-opt" id="2a">
+    <div class="dv-olabel"><a class="dv-oid" href="#2a">2a</a>Onboarding — taste swipe</div>
+    <div class="hp">
+      <div class="hsb"><span>9:41</span><span>●●● ▲ ▮</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 24px 0">
+        <span style="font:500 13px 'Space Mono',monospace;color:rgba(92,74,74,.5)">02 / 08</span>
+        <span style="font:600 14px 'Karla',sans-serif;text-decoration:underline">skip</span>
+      </div>
+      <div class="hh" style="font-size:26px;line-height:1.15;padding:14px 24px 0">Do you vibe<br>with this?</div>
+      <div style="flex:1;position:relative;margin:18px 24px 0">
+        <div class="hsk" style="position:absolute;inset:10px -6px -4px 14px;transform:rotate(2.5deg);opacity:.5"></div>
+        <div class="hsk" style="position:absolute;inset:0 8px 6px 0;transform:rotate(-1.5deg);border:2px solid #5C4A4A;font-size:12px">street-style look photo<br>(full outfit, candid)</div>
+        <div style="position:absolute;left:14px;bottom:22px;transform:rotate(-1.5deg)" class="hchip ac">streetwear</div>
+      </div>
+      <div style="display:flex;gap:14px;justify-content:center;padding:20px 24px 8px">
+        <div style="width:72px;height:72px;border-radius:99px;border:2px solid #5C4A4A;background:#FFFCFA;display:flex;align-items:center;justify-content:center;font-size:26px">✕</div>
+        <div style="width:72px;height:72px;border-radius:99px;border:2px solid #5C4A4A;background:#EFC2CD;display:flex;align-items:center;justify-content:center;font-size:26px">♥</div>
+      </div>
+      <div style="text-align:center;font:400 13px 'Karla',sans-serif;color:rgba(92,74,74,.5);padding-bottom:26px">your taste profile builds as you swipe</div>
+    </div>
+  </div>
+
+  <div class="dv-opt" id="2b">
+    <div class="dv-olabel"><a class="dv-oid" href="#2b">2b</a>Scan item — live AI tagging</div>
+    <div class="hp" style="background:#5C4A4A;color:#FBF4F1">
+      <div class="hsb"><span>9:41</span><span>●●● ▲ ▮</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 24px 0">
+        <span style="font-size:20px">←</span>
+        <span class="hh" style="font-size:15px">Add item</span>
+        <span style="font-size:18px">⚡</span>
+      </div>
+      <div style="flex:1;position:relative;margin:16px 20px 0;border-radius:20px;overflow:hidden;background:repeating-linear-gradient(45deg,#4E3E40,#4E3E40 9px,#57464A 9px,#57464A 11px);display:flex;align-items:center;justify-content:center">
+        <span style="font:11px 'Space Mono',monospace;color:rgba(251,244,241,.55)">camera viewfinder</span>
+        <div style="position:absolute;inset:44px 40px;border:2px dashed #EFC2CD;border-radius:16px"></div>
+        <div style="position:absolute;top:24px;left:0;right:0;text-align:center;font:500 12px 'Space Mono',monospace;color:#EFC2CD">item detected · top</div>
+      </div>
+      <div style="background:#FBF4F1;color:#5C4A4A;border-radius:28px 28px 0 0;margin-top:18px;padding:20px 24px 30px;display:flex;flex-direction:column;gap:14px">
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <span class="hchip on">top</span><span class="hchip on">navy</span><span class="hchip on">oversized tee</span><span class="hchip">✎ edit</span>
+        </div>
+        <div style="display:flex;gap:10px">
+          <div class="hbtn" style="flex:1">Retake</div>
+          <div class="hbtn pri" style="flex:1.4">Save to closet</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dv-opt" id="2c">
+    <div class="dv-olabel"><a class="dv-oid" href="#2c">2c</a>Closet — shelves per category</div>
+    <div class="hp">
+      <div class="hsb"><span>9:41</span><span>●●● ▲ ▮</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;padding:14px 24px 0">
+        <div>
+          <div class="hh" style="font-size:26px">Closet</div>
+          <div style="font:500 12px 'Space Mono',monospace;color:rgba(92,74,74,.5);margin-top:3px">48 items · 17 saved looks</div>
+        </div>
+        <div style="width:52px;height:52px;border-radius:99px;background:#EFC2CD;border:2px solid #5C4A4A;display:flex;align-items:center;justify-content:center;font-size:24px">＋</div>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:20px;padding:20px 0 0 24px;overflow:hidden">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;padding-right:24px"><span class="hh" style="font-size:15px">Tops <span style="font:500 12px 'Space Mono',monospace;color:rgba(92,74,74,.45)">24</span></span><span style="font:600 13px 'Karla',sans-serif;text-decoration:underline">all →</span></div>
+          <div style="display:flex;gap:10px;margin-top:10px">
+            <div class="hsk" style="width:108px;height:120px">white tee</div>
+            <div class="hsk" style="width:108px;height:120px">navy hoodie</div>
+            <div class="hsk" style="width:108px;height:120px">striped shirt</div>
+            <div class="hsk" style="width:34px;height:120px;border-radius:14px 0 0 14px">→</div>
+          </div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;padding-right:24px"><span class="hh" style="font-size:15px">Bottoms <span style="font:500 12px 'Space Mono',monospace;color:rgba(92,74,74,.45)">15</span></span><span style="font:600 13px 'Karla',sans-serif;text-decoration:underline">all →</span></div>
+          <div style="display:flex;gap:10px;margin-top:10px">
+            <div class="hsk" style="width:108px;height:120px">wide jeans</div>
+            <div class="hsk" style="width:108px;height:120px">beige cargo</div>
+            <div class="hsk" style="width:108px;height:120px">pleated skirt</div>
+            <div class="hsk" style="width:34px;height:120px;border-radius:14px 0 0 14px">→</div>
+          </div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;padding-right:24px"><span class="hh" style="font-size:15px;white-space:nowrap">Footwear <span style="font:500 12px 'Space Mono',monospace;color:rgba(92,74,74,.45)">9</span></span><span style="font:600 13px 'Karla',sans-serif;text-decoration:underline">all →</span></div>
+          <div style="display:flex;gap:10px;margin-top:10px">
+            <div class="hsk" style="width:108px;height:104px">white sneaker</div>
+            <div class="hsk" style="width:108px;height:104px">chunky boot</div>
+            <div class="hsk" style="width:108px;height:104px">loafer</div>
+          </div>
+        </div>
+      </div>
+      <div class="htab">
+        <div class="on"><span class="hdot"></span>Closet</div>
+        <div><span class="hdot"></span>Style me</div>
+        <div><span class="hdot"></span>Feed</div>
+        <div><span class="hdot"></span>Me</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dv-opt" id="2d">
+    <div class="dv-olabel"><a class="dv-oid" href="#2d">2d</a>Style me — AI outfit stack, per-slot swap</div>
+    <div class="hp">
+      <div class="hsb"><span>9:41</span><span>●●● ▲ ▮</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 24px 0">
+        <div class="hh" style="font-size:24px">Style me</div>
+        <span class="hchip ac" style="font:500 12px 'Space Mono',monospace">AI pick · 94% match</span>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:12px;padding:16px 24px 0">
+        <div style="display:flex;gap:12px;align-items:stretch">
+          <div class="hsk" style="flex:1;height:150px;border:2px solid #5C4A4A;font-size:12px">TOP — navy oversized tee</div>
+          <div style="display:flex;flex-direction:column;gap:8px;justify-content:center">
+            <div style="width:52px;height:52px;border-radius:99px;border:2px solid #5C4A4A;background:#FFFCFA;display:flex;align-items:center;justify-content:center;font-size:20px">↻</div>
+            <div style="width:52px;height:52px;border-radius:99px;border:2px solid rgba(92,74,74,.25);display:flex;align-items:center;justify-content:center;font-size:16px;color:rgba(92,74,74,.4)">🔒</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:stretch">
+          <div class="hsk" style="flex:1;height:150px;border:2px solid #5C4A4A;font-size:12px">BOTTOM — beige cargo</div>
+          <div style="display:flex;flex-direction:column;gap:8px;justify-content:center">
+            <div style="width:52px;height:52px;border-radius:99px;border:2px solid #5C4A4A;background:#FFFCFA;display:flex;align-items:center;justify-content:center;font-size:20px">↻</div>
+            <div style="width:52px;height:52px;border-radius:99px;border:2px solid #5C4A4A;background:#5C4A4A;color:#EFC2CD;display:flex;align-items:center;justify-content:center;font-size:16px">🔒</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:stretch">
+          <div class="hsk" style="flex:1;height:110px;border:2px solid #5C4A4A;font-size:12px">SHOES — white sneaker</div>
+          <div style="display:flex;flex-direction:column;gap:8px;justify-content:center">
+            <div style="width:52px;height:52px;border-radius:99px;border:2px solid #5C4A4A;background:#FFFCFA;display:flex;align-items:center;justify-content:center;font-size:20px">↻</div>
+            <div style="width:52px;height:52px;border-radius:99px;border:2px solid rgba(92,74,74,.25);display:flex;align-items:center;justify-content:center;font-size:16px;color:rgba(92,74,74,.4)">🔒</div>
+          </div>
+        </div>
+        <div style="font:400 13px 'Karla',sans-serif;color:rgba(92,74,74,.5)">↻ swaps that piece · 🔒 keeps it when you shuffle</div>
+        <div style="display:flex;gap:10px;margin-top:auto;padding-bottom:14px">
+          <div class="hbtn" style="flex:1">⟳ Shuffle</div>
+          <div class="hbtn pri" style="flex:1.4">Save look</div>
+        </div>
+      </div>
+      <div class="htab">
+        <div><span class="hdot"></span>Closet</div>
+        <div class="on"><span class="hdot"></span>Style me</div>
+        <div><span class="hdot"></span>Feed</div>
+        <div><span class="hdot"></span>Me</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dv-opt" id="2e">
+    <div class="dv-olabel"><a class="dv-oid" href="#2e">2e</a>Feed — daily picks with “why this works”</div>
+    <div class="hp">
+      <div class="hsb"><span>9:41</span><span>●●● ▲ ▮</span></div>
+      <div style="padding:14px 24px 0">
+        <div style="font:500 12px 'Space Mono',monospace;color:rgba(92,74,74,.5)">TUE · JUL 5</div>
+        <div class="hh" style="font-size:24px;margin-top:4px">3 looks from<br>your closet</div>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:14px;padding:16px 24px 0;overflow:hidden">
+        <div style="border:2px solid #5C4A4A;border-radius:20px;background:#FFFCFA;padding:14px;display:flex;gap:14px">
+          <div style="display:flex;flex-direction:column;gap:7px;width:118px">
+            <div class="hsk" style="height:64px">top</div>
+            <div class="hsk" style="height:64px">bottom</div>
+            <div class="hsk" style="height:46px">shoes</div>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:8px">
+            <div class="hh" style="font-size:15px">Monochrome + one pop</div>
+            <div style="font-size:13px;color:rgba(92,74,74,.6)">why: navy + beige is a pairing you ♥ — the rose sock is the pop</div>
+            <div style="display:flex;gap:8px;margin-top:auto">
+              <span class="hchip ac" style="font-size:12px;padding:5px 12px">try on →</span>
+              <span class="hchip" style="font-size:12px;padding:5px 12px">♥</span>
+            </div>
+          </div>
+        </div>
+        <div style="border:2px solid rgba(92,74,74,.2);border-radius:20px;background:#FFFCFA;padding:14px;display:flex;gap:14px;opacity:.75">
+          <div style="display:flex;flex-direction:column;gap:7px;width:118px">
+            <div class="hsk" style="height:52px">top</div>
+            <div class="hsk" style="height:52px">bottom</div>
+          </div>
+          <div style="flex:1">
+            <div class="hh" style="font-size:15px">Off-duty layers</div>
+            <div style="font-size:13px;color:rgba(92,74,74,.6)">your denim jacket hasn’t been out in 30 days…</div>
+          </div>
+        </div>
+      </div>
+      <div class="htab">
+        <div><span class="hdot"></span>Closet</div>
+        <div><span class="hdot"></span>Style me</div>
+        <div class="on"><span class="hdot"></span>Feed</div>
+        <div><span class="hdot"></span>Me</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dv-opt" id="2f">
+    <div class="dv-olabel"><a class="dv-oid" href="#2f">2f</a>Profile — style profile + stats</div>
+    <div class="hp">
+      <div class="hsb"><span>9:41</span><span>●●● ▲ ▮</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 24px 0">
+        <div class="hh" style="font-size:24px">Me</div>
+        <span style="font-size:20px">⚙</span>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:18px;padding:18px 24px 0">
+        <div style="display:flex;gap:14px;align-items:center">
+          <div class="hsk" style="width:72px;height:72px;border-radius:99px;border:2px solid #5C4A4A">photo</div>
+          <div>
+            <div class="hh" style="font-size:18px">Aanya</div>
+            <div style="display:flex;gap:6px;margin-top:7px">
+              <span class="hchip" style="font-size:11px;padding:3px 10px">street</span>
+              <span class="hchip" style="font-size:11px;padding:3px 10px">casual</span>
+              <span class="hchip ac" style="font-size:11px;padding:3px 10px">sporty</span>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;text-align:center">
+          <div style="flex:1;border:2px solid #5C4A4A;border-radius:16px;padding:12px 0;background:#FFFCFA"><div class="hh" style="font-size:20px">48</div><div style="font:500 11px 'Space Mono',monospace;color:rgba(92,74,74,.5)">items</div></div>
+          <div style="flex:1;border:2px solid #5C4A4A;border-radius:16px;padding:12px 0;background:#FFFCFA"><div class="hh" style="font-size:20px">17</div><div style="font:500 11px 'Space Mono',monospace;color:rgba(92,74,74,.5)">looks ♥</div></div>
+          <div style="flex:1;border:2px solid #5C4A4A;border-radius:16px;padding:12px 0;background:#EFC2CD"><div class="hh" style="font-size:20px">6</div><div style="font:500 11px 'Space Mono',monospace;color:rgba(92,74,74,.6)">never worn</div></div>
+        </div>
+        <div style="font:400 13px 'Karla',sans-serif;color:rgba(92,74,74,.5)">6 pieces waiting for a first outing — tap to get looks built around them</div>
+        <div style="border-top:1.5px solid rgba(92,74,74,.12);display:flex;flex-direction:column">
+          <div style="display:flex;justify-content:space-between;padding:16px 0;border-bottom:1.5px solid rgba(92,74,74,.12);font-weight:500">Saved outfits<span>→</span></div>
+          <div style="display:flex;justify-content:space-between;padding:16px 0;border-bottom:1.5px solid rgba(92,74,74,.12);font-weight:500">Retake style quiz<span>→</span></div>
+          <div style="display:flex;justify-content:space-between;padding:16px 0;border-bottom:1.5px solid rgba(92,74,74,.12);font-weight:500">Notifications<span>→</span></div>
+        </div>
+      </div>
+      <div class="htab">
+        <div><span class="hdot"></span>Closet</div>
+        <div><span class="hdot"></span>Style me</div>
+        <div><span class="hdot"></span>Feed</div>
+        <div class="on"><span class="hdot"></span>Me</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+<p class="dv-next">Try next: “try a dark / luxury vibe on <a class="dv-oid" href="#2d">2d</a>” · “make <a class="dv-oid" href="#2a">2a</a>–<a class="dv-oid" href="#2f">2f</a> an interactive prototype” · “swap the chartreuse accent”</p>
+</section>
+
+<section class="dv-turn" id="t1">
+<div class="dv-thd"><a class="dv-tid" href="#t1">1</a><span class="dv-tname">AI Stylist — mobile wireframes, 2–3 takes per screen</span></div>
+
+<div class="dv-group">Onboarding</div>
+<div class="dv-opts">
+  <div class="dv-opt" id="1a">
+    <div class="dv-olabel"><a class="dv-oid" href="#1a">1a</a>Taste-swipe quiz — AI learns your style first</div>
+    <div class="ph">
+      <div class="bar"><span>✕</span><span>Your style · 2/8</span><span></span></div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:10px;padding:14px">
+        <div class="sk" style="flex:1">outfit photo<br>(street style)</div>
+        <div style="display:flex;gap:10px;justify-content:center">
+          <div class="btn" style="width:90px">✗ nah</div>
+          <div class="btn pri" style="width:90px">♥ yes</div>
+        </div>
+        <div class="cap">swipe 8 looks → AI builds a taste profile</div>
+        <div style="display:flex;gap:6px;justify-content:center">
+          <span class="chip on">streetwear</span><span class="chip">minimal</span><span class="chip">y2k</span>
+        </div>
+      </div>
+    </div>
+    <div class="note">Fun, zero typing. Profile chips fill in live as you swipe.</div>
+  </div>
+  <div class="dv-opt" id="1b">
+    <div class="dv-olabel"><a class="dv-oid" href="#1b">1b</a>3-step express — tags, then snap first item</div>
+    <div class="ph">
+      <div class="bar"><span></span><span>● ● ○</span><span>Skip</span></div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:12px;padding:16px">
+        <div style="font-size:22px">Pick 3 vibes</div>
+        <div style="display:flex;flex-wrap:wrap;gap:7px">
+          <span class="chip on">casual</span><span class="chip on">street</span><span class="chip">office</span><span class="chip on">sporty</span><span class="chip">boho</span><span class="chip">grunge</span><span class="chip">clean girl</span><span class="chip">y2k</span>
+        </div>
+        <div style="font-size:22px;margin-top:8px">Snap your first item</div>
+        <div class="sk" style="height:170px">camera preview — “point at a top”</div>
+        <div class="cap">closet isn’t empty on first open ↑</div>
+        <div class="btn pri" style="margin-top:auto">Continue →</div>
+      </div>
+    </div>
+    <div class="note">Fastest path to value; quiz can come later.</div>
+  </div>
+</div>
+
+<div class="dv-group">Upload / scan items</div>
+<div class="dv-opts">
+  <div class="dv-opt" id="1c">
+    <div class="dv-olabel"><a class="dv-oid" href="#1c">1c</a>Camera-first — scan one item, AI tags it live</div>
+    <div class="ph">
+      <div class="bar"><span>←</span><span>Add item</span><span>⚡</span></div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:10px;padding:12px">
+        <div class="sk" style="flex:1;position:relative">camera viewfinder
+          <div style="position:absolute;inset:26px 32px;border:2px dashed #c05a2e;border-radius:8px"></div>
+        </div>
+        <div class="cap">AI auto-detects → cutout + tags appear</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          <span class="chip on">top</span><span class="chip on">navy</span><span class="chip on">oversized tee</span><span class="chip">edit tags ✎</span>
+        </div>
+        <div style="display:flex;gap:8px">
+          <div class="btn" style="flex:1">Retake</div>
+          <div class="btn pri" style="flex:1">Save to closet</div>
+        </div>
+      </div>
+    </div>
+    <div class="note">One item at a time, tags confirmed inline. Great accuracy, slower for many items.</div>
+  </div>
+  <div class="dv-opt" id="1d">
+    <div class="dv-olabel"><a class="dv-oid" href="#1d">1d</a>Batch import — dump gallery, review AI tags after</div>
+    <div class="ph">
+      <div class="bar"><span>←</span><span>Import 12 photos</span><span></span></div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:10px;padding:12px">
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px">
+          <div class="sk" style="height:74px">✓</div><div class="sk" style="height:74px">✓</div><div class="sk" style="height:74px"></div>
+          <div class="sk" style="height:74px">✓</div><div class="sk" style="height:74px"></div><div class="sk" style="height:74px">✓</div>
+        </div>
+        <div class="cap">then a review queue, one card per item:</div>
+        <div style="border:1.5px solid #1a1a1a;border-radius:8px;padding:9px;display:flex;gap:9px;align-items:center">
+          <div class="sk" style="width:52px;height:52px">img</div>
+          <div style="flex:1">
+            <div>Bottom · black · cargo</div>
+            <div style="display:flex;gap:5px;margin-top:4px"><span class="chip" style="font-size:11px;padding:1px 8px">✎ fix</span><span class="chip on" style="font-size:11px;padding:1px 8px">✓ ok</span></div>
+          </div>
+        </div>
+        <div style="border:1.5px dashed rgba(0,0,0,.35);border-radius:8px;padding:9px;color:rgba(0,0,0,.45)">next item…</div>
+        <div class="btn pri" style="margin-top:auto">Add 12 items</div>
+      </div>
+    </div>
+    <div class="note">Best for onboarding a whole closet in one sitting.</div>
+  </div>
+</div>
+
+<div class="dv-group">Wardrobe library</div>
+<div class="dv-opts">
+  <div class="dv-opt" id="1e">
+    <div class="dv-olabel"><a class="dv-oid" href="#1e">1e</a>Tabbed closet — tops / bottoms / footwear grid</div>
+    <div class="ph">
+      <div class="bar"><span>Closet</span><span></span><span>＋</span></div>
+      <div style="display:flex;gap:6px;padding:10px 12px 0">
+        <span class="chip on">Tops 24</span><span class="chip">Bottoms 15</span><span class="chip">Shoes 9</span>
+      </div>
+      <div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px;align-content:start">
+        <div class="sk" style="height:110px">white tee</div><div class="sk" style="height:110px">navy hoodie</div>
+        <div class="sk" style="height:110px">striped shirt</div><div class="sk" style="height:110px">crop knit</div>
+        <div class="sk" style="height:110px">denim jacket</div><div class="sk" style="height:110px">…</div>
+      </div>
+      <div class="tab"><div>Closet ●</div><div>Style me</div><div>Feed</div><div>Me</div></div>
+    </div>
+    <div class="note">The safe default — familiar, scannable.</div>
+  </div>
+  <div class="dv-opt" id="1f">
+    <div class="dv-olabel"><a class="dv-oid" href="#1f">1f</a>Shelves — one horizontal rail per category</div>
+    <div class="ph">
+      <div class="bar"><span>Closet</span><span></span><span>＋</span></div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:12px;padding:12px;overflow:hidden">
+        <div>
+          <div style="display:flex;justify-content:space-between"><span>Tops</span><span style="color:rgba(0,0,0,.45)">see all →</span></div>
+          <div style="display:flex;gap:7px;margin-top:6px"><div class="sk" style="width:84px;height:84px">tee</div><div class="sk" style="width:84px;height:84px">hoodie</div><div class="sk" style="width:84px;height:84px">shirt</div><div class="sk" style="width:40px;height:84px">→</div></div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between"><span>Bottoms</span><span style="color:rgba(0,0,0,.45)">see all →</span></div>
+          <div style="display:flex;gap:7px;margin-top:6px"><div class="sk" style="width:84px;height:84px">jeans</div><div class="sk" style="width:84px;height:84px">cargo</div><div class="sk" style="width:84px;height:84px">skirt</div><div class="sk" style="width:40px;height:84px">→</div></div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between"><span>Footwear</span><span style="color:rgba(0,0,0,.45)">see all →</span></div>
+          <div style="display:flex;gap:7px;margin-top:6px"><div class="sk" style="width:84px;height:84px">sneaker</div><div class="sk" style="width:84px;height:84px">boot</div><div class="sk" style="width:84px;height:84px">loafer</div></div>
+        </div>
+        <div class="cap">whole closet visible at a glance, no tab switching</div>
+      </div>
+      <div class="tab"><div>Closet ●</div><div>Style me</div><div>Feed</div><div>Me</div></div>
+    </div>
+    <div class="note">Mirrors the mix&match slots — same mental model.</div>
+  </div>
+  <div class="dv-opt" id="1g">
+    <div class="dv-olabel"><a class="dv-oid" href="#1g">1g</a>Filter-first — search + AI tag chips, mosaic</div>
+    <div class="ph">
+      <div class="bar"><span>Closet</span><span></span><span>＋</span></div>
+      <div style="padding:10px 12px 0;display:flex;flex-direction:column;gap:8px">
+        <div style="border:1.5px solid #1a1a1a;border-radius:99px;padding:7px 13px;color:rgba(0,0,0,.45)">🔍 “black going-out top”</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <span class="chip on">black</span><span class="chip">tops</span><span class="chip">summer</span><span class="chip">unworn 30d</span>
+        </div>
+        <div class="cap">chips come from AI auto-tags</div>
+      </div>
+      <div style="flex:1;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:12px;align-content:start">
+        <div class="sk" style="height:88px"></div><div class="sk" style="height:118px"></div><div class="sk" style="height:88px"></div>
+        <div class="sk" style="height:112px"></div><div class="sk" style="height:84px"></div><div class="sk" style="height:110px"></div>
+      </div>
+      <div class="tab"><div>Closet ●</div><div>Style me</div><div>Feed</div><div>Me</div></div>
+    </div>
+    <div class="note">Scales best for big closets; leans on the auto-tagging.</div>
+  </div>
+</div>
+
+<div class="dv-group">Mix &amp; match — AI builds the outfit, you swap pieces</div>
+<div class="dv-opts">
+  <div class="dv-opt" id="1h">
+    <div class="dv-olabel"><a class="dv-oid" href="#1h">1h</a>Outfit stack — 3 slots, per-slot swap + shuffle</div>
+    <div class="ph">
+      <div class="bar"><span>←</span><span>Style me</span><span>♥</span></div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:8px;padding:12px">
+        <div style="display:flex;gap:8px;align-items:center"><div class="sk" style="flex:1;height:128px">TOP — navy hoodie</div><div class="btn" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:99px">↻</div></div>
+        <div style="display:flex;gap:8px;align-items:center"><div class="sk" style="flex:1;height:128px">BOTTOM — beige cargo</div><div class="btn" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:99px">↻</div></div>
+        <div style="display:flex;gap:8px;align-items:center"><div class="sk" style="flex:1;height:96px">SHOES — white sneaker</div><div class="btn" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:99px">↻</div></div>
+        <div class="cap">↻ cycles AI picks for that slot only · lock a slot by tapping it</div>
+        <div style="display:flex;gap:8px;margin-top:auto">
+          <div class="btn" style="flex:1">🎲 Shuffle all</div>
+          <div class="btn pri" style="flex:1">Save outfit</div>
+        </div>
+      </div>
+    </div>
+    <div class="note">Slot-machine clarity; the core loop in one screen.</div>
+  </div>
+  <div class="dv-opt" id="1i">
+    <div class="dv-olabel"><a class="dv-oid" href="#1i">1i</a>Swipe deck — full outfits as cards, tap a piece to swap</div>
+    <div class="ph">
+      <div class="bar"><span>←</span><span>Today’s looks</span><span></span></div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:10px;padding:12px">
+        <div style="flex:1;border:2px solid #1a1a1a;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:7px;position:relative">
+          <div style="position:absolute;right:-8px;top:14px;width:12px;height:78%;border:1.5px solid rgba(0,0,0,.25);border-left:none;border-radius:0 8px 8px 0"></div>
+          <div class="sk" style="flex:3">top</div>
+          <div class="sk" style="flex:3">bottom</div>
+          <div class="sk" style="flex:2">shoes</div>
+          <div style="text-align:center;font-size:13px;color:rgba(0,0,0,.5)">tap any piece → swap sheet slides up</div>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding:0 22px">
+          <div class="btn" style="width:72px">← skip</div>
+          <div class="btn pri" style="width:72px">wear ♥</div>
+        </div>
+        <div class="cap">swipe through whole looks; edits are one tap deep</div>
+      </div>
+    </div>
+    <div class="note">Tinder-familiar for Gen-Z; fastest to a “yes”.</div>
+  </div>
+  <div class="dv-opt" id="1j">
+    <div class="dv-olabel"><a class="dv-oid" href="#1j">1j</a>Canvas + rail — outfit left, alternates rail right</div>
+    <div class="ph">
+      <div class="bar"><span>←</span><span>Build</span><span>♥</span></div>
+      <div style="flex:1;display:flex;gap:8px;padding:12px">
+        <div style="flex:1;display:flex;flex-direction:column;gap:8px">
+          <div class="sk" style="flex:3;border-color:#c05a2e;border-width:2px">top (selected)</div>
+          <div class="sk" style="flex:3">bottom</div>
+          <div class="sk" style="flex:2">shoes</div>
+        </div>
+        <div style="width:78px;display:flex;flex-direction:column;gap:6px">
+          <div style="font-size:12px;text-align:center;color:rgba(0,0,0,.5)">swap top:</div>
+          <div class="sk" style="height:62px">alt 1</div>
+          <div class="sk" style="height:62px">alt 2</div>
+          <div class="sk" style="height:62px">alt 3</div>
+          <div class="sk" style="height:34px">↓</div>
+        </div>
+      </div>
+      <div style="padding:0 12px 12px;display:flex;flex-direction:column;gap:8px">
+        <div class="cap">select a slot → rail shows AI-ranked alternates from your closet</div>
+        <div class="btn pri">Save outfit</div>
+      </div>
+    </div>
+    <div class="note">Most control; alternates visible before committing.</div>
+  </div>
+</div>
+
+<div class="dv-group">AI suggestions feed</div>
+<div class="dv-opts">
+  <div class="dv-opt" id="1k">
+    <div class="dv-olabel"><a class="dv-oid" href="#1k">1k</a>Daily picks — big cards + “why this works”</div>
+    <div class="ph">
+      <div class="bar"><span>For you</span><span></span><span>⚙</span></div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:10px;padding:12px;overflow:hidden">
+        <div style="font-size:20px">Tue · 3 looks from your closet</div>
+        <div style="border:2px solid #1a1a1a;border-radius:12px;padding:9px;display:flex;gap:9px">
+          <div style="display:flex;flex-direction:column;gap:5px;width:96px"><div class="sk" style="height:46px">top</div><div class="sk" style="height:46px">bottom</div><div class="sk" style="height:34px">shoes</div></div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:6px">
+            <div>“Monochrome + one pop”</div>
+            <div style="font-size:13px;color:rgba(0,0,0,.55)">why: your navy hoodie pairs with beige — colors you ♥ together</div>
+            <div style="display:flex;gap:6px;margin-top:auto"><span class="chip" style="font-size:12px">try on →</span><span class="chip" style="font-size:12px">♥</span></div>
+          </div>
+        </div>
+        <div style="border:2px solid #1a1a1a;border-radius:12px;padding:9px;height:88px;color:rgba(0,0,0,.4)">look 2 …</div>
+        <div class="cap">explainability builds trust in the AI</div>
+      </div>
+      <div class="tab"><div>Closet</div><div>Style me</div><div>Feed ●</div><div>Me</div></div>
+    </div>
+    <div class="note">Editorial, one look at a time, with reasoning.</div>
+  </div>
+  <div class="dv-opt" id="1l">
+    <div class="dv-olabel"><a class="dv-oid" href="#1l">1l</a>Discovery grid — many looks, filter chips on top</div>
+    <div class="ph">
+      <div class="bar"><span>For you</span><span></span><span>⚙</span></div>
+      <div style="padding:10px 12px 0;display:flex;gap:6px;flex-wrap:wrap">
+        <span class="chip on">All</span><span class="chip">New combos</span><span class="chip">Never worn</span><span class="chip">♥ saved</span>
+      </div>
+      <div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px;align-content:start">
+        <div style="border:1.5px solid #1a1a1a;border-radius:10px;padding:6px;display:flex;flex-direction:column;gap:4px"><div class="sk" style="height:40px"></div><div class="sk" style="height:40px"></div><div class="sk" style="height:28px"></div><div style="font-size:12px;text-align:center">♥ 92% match</div></div>
+        <div style="border:1.5px solid #1a1a1a;border-radius:10px;padding:6px;display:flex;flex-direction:column;gap:4px"><div class="sk" style="height:40px"></div><div class="sk" style="height:40px"></div><div class="sk" style="height:28px"></div><div style="font-size:12px;text-align:center">♥ 87%</div></div>
+        <div style="border:1.5px solid #1a1a1a;border-radius:10px;padding:6px;height:120px;color:rgba(0,0,0,.4)">…</div>
+        <div style="border:1.5px solid #1a1a1a;border-radius:10px;padding:6px;height:120px;color:rgba(0,0,0,.4)">…</div>
+      </div>
+      <div class="tab"><div>Closet</div><div>Style me</div><div>Feed ●</div><div>Me</div></div>
+    </div>
+    <div class="note">Browse-y; match % gives the AI a visible voice.</div>
+  </div>
+</div>
+
+<div class="dv-group">Profile / settings</div>
+<div class="dv-opts">
+  <div class="dv-opt" id="1m">
+    <div class="dv-olabel"><a class="dv-oid" href="#1m">1m</a>Style profile — taste + closet stats up top</div>
+    <div class="ph">
+      <div class="bar"><span>Me</span><span></span><span>⚙</span></div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:12px;padding:14px">
+        <div style="display:flex;gap:10px;align-items:center"><div class="sk" style="width:56px;height:56px;border-radius:99px">👤</div><div><div style="font-size:19px">Aanya</div><div style="display:flex;gap:5px"><span class="chip" style="font-size:11px;padding:1px 8px">street</span><span class="chip" style="font-size:11px;padding:1px 8px">casual</span></div></div></div>
+        <div style="display:flex;gap:8px;text-align:center">
+          <div style="flex:1;border:1.5px solid #1a1a1a;border-radius:10px;padding:8px">48<br><span style="font-size:12px;color:rgba(0,0,0,.5)">items</span></div>
+          <div style="flex:1;border:1.5px solid #1a1a1a;border-radius:10px;padding:8px">17<br><span style="font-size:12px;color:rgba(0,0,0,.5)">outfits ♥</span></div>
+          <div style="flex:1;border:1.5px solid #1a1a1a;border-radius:10px;padding:8px">6<br><span style="font-size:12px;color:rgba(0,0,0,.5)">never worn</span></div>
+        </div>
+        <div class="cap">“never worn” nudges re-use — sustainability angle</div>
+        <div style="border-top:1.5px dashed rgba(0,0,0,.25);padding-top:10px;display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;justify-content:space-between"><span>Retake style quiz</span><span>→</span></div>
+          <div style="display:flex;justify-content:space-between"><span>Saved outfits</span><span>→</span></div>
+          <div style="display:flex;justify-content:space-between"><span>Notifications</span><span>→</span></div>
+        </div>
+      </div>
+      <div class="tab"><div>Closet</div><div>Style me</div><div>Feed</div><div>Me ●</div></div>
+    </div>
+    <div class="note">Profile doubles as the AI’s “what I know about you”.</div>
+  </div>
+  <div class="dv-opt" id="1n">
+    <div class="dv-olabel"><a class="dv-oid" href="#1n">1n</a>Minimal settings — plain list, saved outfits first</div>
+    <div class="ph">
+      <div class="bar"><span>←</span><span>Profile</span><span></span></div>
+      <div style="flex:1;display:flex;flex-direction:column;padding:14px;gap:2px">
+        <div style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px dashed rgba(0,0,0,.2)"><span>♥ Saved outfits (17)</span><span>→</span></div>
+        <div style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px dashed rgba(0,0,0,.2)"><span>Style preferences</span><span>→</span></div>
+        <div style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px dashed rgba(0,0,0,.2)"><span>Manage closet</span><span>→</span></div>
+        <div style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px dashed rgba(0,0,0,.2)"><span>Notifications</span><span>toggle ▢</span></div>
+        <div style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px dashed rgba(0,0,0,.2)"><span>Account</span><span>→</span></div>
+        <div class="cap" style="margin-top:12px">no stats, no fluff — utility only</div>
+      </div>
+      <div class="tab"><div>Closet</div><div>Style me</div><div>Feed</div><div>Me ●</div></div>
+    </div>
+    <div class="note">Lightest option if profile isn’t a core surface.</div>
+  </div>
+</div>
+
+<p class="dv-next">Try next: “combine <a class="dv-oid" href="#1i">1i</a> mix&amp;match with <a class="dv-oid" href="#1f">1f</a> closet into one flow” · “riff on <a class="dv-oid" href="#1h">1h</a> with occasion picker” · “go hi-fi on my picks”</p>
+</section>
+
+</x-dc>
+<script>
+(async () => {
+  if (!document.title || !document.title.trim()) document.title = "AI Stylist Wireframes";
+  // Prepend so page-supplied @page / break rules (deck-stage's margin:0,
+  // author CSS) keep source-order precedence over the baseline.
+  const baseCss = document.createElement('style');
+  baseCss.textContent = "@media print {\n  figure, table { break-inside: avoid; }\n  *, *::before, *::after {\n    print-color-adjust: exact; -webkit-print-color-adjust: exact;\n    backdrop-filter: none !important; -webkit-backdrop-filter: none !important;\n    animation-delay: -99s !important; animation-duration: .001s !important;\n    animation-iteration-count: 1 !important; animation-fill-mode: both !important;\n    animation-play-state: running !important; transition-duration: 0s !important;\n  }\n}";
+  document.head.prepend(baseCss);
+  if (document.readyState === 'loading') {
+    await new Promise((r) => document.addEventListener('DOMContentLoaded', r, { once: true }));
+  }
+  let ds = document.querySelector('deck-stage');
+  // whenDefined never resolves when nothing registers the element, so only
+  // await it when a <deck-stage> tag exists (and race a timeout regardless).
+  if (ds && !customElements.get('deck-stage')) {
+    try {
+      await Promise.race([
+        customElements.whenDefined('deck-stage'),
+        new Promise((r) => setTimeout(r, 3000)),
+      ]);
+    } catch (e) {}
+    ds = document.querySelector('deck-stage');
+  }
+  // dc-runtime assigns window.DCLogic at init and mounts into #dc-root on
+  // DOMContentLoaded; settle on that subtree so React has rendered before
+  // print(). Non-DC pages fall through to weighing body.
+  const isDc = !ds && 'DCLogic' in window;
+  const settleRoot = ds || (isDc ? document.getElementById('dc-root') : null) || document.body;
+  if (settleRoot) {
+    // Weigh only content children — skip script/style/template so inline
+    // Babel/CSS doesn't register as stable "content" before the framework
+    // has mounted anything.
+    const MEDIA = 'img,svg,canvas,video,picture,iframe,embed,object';
+    const weigh = () => {
+      let text = 0, media = 0;
+      for (const c of settleRoot.children) {
+        const t = c.tagName;
+        if (t === 'SCRIPT' || t === 'STYLE' || t === 'TEMPLATE') continue;
+        text += (c.textContent || '').trim().length;
+        media += c.querySelectorAll(MEDIA).length + (c.matches(MEDIA) ? 1 : 0);
+      }
+      return text + media * 100;
+    };
+    // "Non-zero and stable" alone is not sufficient to mean rendered: generic
+    // body can carry a static shell while async main content is pending, and
+    // #dc-root can carry the root DC's static text while child refs are still
+    // .sc-placeholder boxes. Gate generic on readyState 'complete', and never
+    // accept stability while a dc-runtime placeholder is present.
+    const isGeneric = settleRoot === document.body;
+    const deadline = Date.now() + 15000;
+    let last = -1, stable = 0;
+    while (Date.now() < deadline) {
+      const n = weigh();
+      const ready =
+        (!isGeneric || document.readyState === 'complete') &&
+        !settleRoot.querySelector('.sc-placeholder');
+      if (n > 0 && n === last && ready) { if (++stable >= 2) break; } else { stable = 0; }
+      last = n;
+      await new Promise((r) => setTimeout(r, 250));
+    }
+  }
+  // Project support.js may predate runtime default-seeding; push via bridge.
+  if (isDc && window.__dcSetProps && window.__dcRootName) {
+    try {
+      const dpEl = document.querySelector('script[data-dc-script]');
+      const meta = JSON.parse((dpEl && dpEl.getAttribute('data-props')) || '{}');
+      const bag = {};
+      for (const k in meta)
+        if (k[0] !== '$' && meta[k] && meta[k].default !== undefined)
+          bag[k] = meta[k].default;
+      if (Object.keys(bag).length) {
+        window.__dcSetProps(window.__dcRootName(), bag);
+        await new Promise((r) => setTimeout(r, 50));
+      }
+    } catch (e) {}
+  }
+  // Reveal content gated on scroll or visibility before printing. Lazy <img>,
+  // IntersectionObserver fade-ins, and collapsed <details> don't render while
+  // off-screen, so a long page would print with them blank or closed. Open
+  // every <details>, force native-lazy images eager, and scroll the document
+  // through its full height to trip lazy-load + IO; then wait (bounded) for the
+  // newly-triggered images. Inert for deck-stage (slides aren't scroll-gated).
+  try {
+    for (const d of document.querySelectorAll('details')) d.open = true;
+    for (const img of document.querySelectorAll('img[loading="lazy"]'))
+      img.loading = 'eager';
+    const scroller = document.scrollingElement || document.documentElement;
+    const full = Math.max(scroller.scrollHeight, document.body.scrollHeight);
+    const step = window.innerHeight || 800;
+    for (let y = 0; y <= full; y += step) {
+      window.scrollTo(0, y);
+      await new Promise((r) => requestAnimationFrame(r));
+    }
+    window.scrollTo(0, 0);
+    await Promise.race([
+      Promise.all(
+        [...document.images].map((img) =>
+          img.complete
+            ? null
+            : new Promise((res) => {
+                img.addEventListener('load', res, { once: true });
+                img.addEventListener('error', res, { once: true });
+              })
+        )
+      ),
+      new Promise((r) => setTimeout(r, 4000)),
+    ]);
+  } catch (e) {}
+  try { await document.fonts.ready; } catch (e) {}
+  // Jump every animation to its end state so print() never captures a slide
+  // mid-entrance. Ordering matters: the 0s-transition style must be live
+  // BEFORE data-deck-active is set so attribute-keyed transitions don't
+  // start a (now-0s) run from the pre-active base.
+  const st = document.createElement('style');
+  st.textContent = '*,*::before,*::after{animation-delay:-99s !important;animation-duration:.001s !important;animation-iteration-count:1 !important;animation-fill-mode:both !important;animation-play-state:running !important;transition-duration:0s !important}';
+  document.head.appendChild(st);
+  for (const d of document.querySelectorAll('deck-stage')) {
+    for (const c of d.children) {
+      const t = c.tagName;
+      if (t === 'SCRIPT' || t === 'STYLE' || t === 'TEMPLATE') continue;
+      c.setAttribute('data-deck-active', '');
+    }
+  }
+  // Re-append deck-stage's @page last so no author @page can add a margin and
+  // spill each full-bleed slide onto two sheets. Backstop for old copies.
+  if (ds) {
+    let pg = document.getElementById('deck-stage-print-page');
+    if (!pg) {
+      pg = document.createElement('style');
+      pg.textContent = '@page{size:' + (+ds.getAttribute('width') || 1920) +
+        'px ' + (+ds.getAttribute('height') || 1080) + 'px;margin:0}';
+    }
+    document.body.appendChild(pg);
+  }
+  try {
+    const sweep = () => {
+      for (const a of document.getAnimations()) {
+        try { a.finish(); } catch (e) {
+          try { a.currentTime = (a.effect && a.effect.getComputedTiming().duration) || 0; a.pause(); } catch (e2) {}
+        }
+      }
+    };
+    sweep();
+    await new Promise((r) => requestAnimationFrame(r));
+    sweep();
+    await new Promise((r) => requestAnimationFrame(r));
+  } catch (e) {}
+  // Size the PDF page to the rendered design unless the file opted into
+  // standard paper via @page{size:letter|A4|…}. Decks own their own @page.
+  // Wrappers (body, …) lose padding+margin so the frame sits at (0,0); the
+  // frame itself loses only margin — its padding is INSIDE the measured
+  // rect and must stay, or content shifts and leaves a gap at bottom/right.
+  var __m = null;
+  try { __m = (() => {
+  var STAMP = true;
+  var docEl = document.documentElement;
+  var doc = { width: docEl.scrollWidth, height: docEl.scrollHeight };
+
+  var ds = document.querySelector('deck-stage');
+  if (ds) {
+    var dw = Number(ds.getAttribute('width')) || 1920;
+    var dh = Number(ds.getAttribute('height')) || 1080;
+    var n = typeof ds.length === 'number' ? ds.length : ds.children.length;
+    var idx = typeof ds.index === 'number' ? ds.index : 0;
+    var frames = [];
+    for (var i = 0; i < n; i++) frames.push({ left: 0, top: 0, width: dw, height: dh });
+    return { kind: 'deck', source: 'declared', doc: doc, frames: frames,
+      authored: frames.map(function(){return{width:true,height:true}}),
+      deck: { width: dw, height: dh, slideCount: n, index: idx },
+      signals: { paperPage: false, pxPage: false } };
+  }
+
+  // Declared kind: a doc-page tag names the kind outright, so no signal
+  // heuristics run (like the deck branch above, signals report false —
+  // they describe inferred classifications only). The tag alone is not
+  // trusted: the element must have upgraded (shadowRoot present), so a
+  // leftover tag whose script was deleted falls through to the heuristics
+  // that handle plain markup.
+  var stageSx = window.scrollX || 0, stageSy = window.scrollY || 0;
+  var dp = document.querySelector('doc-page');
+  if (dp && dp.shadowRoot) {
+    // Crop to the sheet, not the host — the desk around it is screen-only
+    // chrome that must not land in PNG exports.
+    var sheet = dp.shadowRoot.querySelector('.sheet');
+    var sr = (sheet || dp).getBoundingClientRect();
+    return { kind: 'paper-doc', source: 'declared', doc: doc,
+      frames: [{ left: sr.left + stageSx, top: sr.top + stageSy,
+        width: sr.width, height: sr.height }],
+      authored: [{ width: false, height: false }],
+      signals: { paperPage: false, pxPage: false } };
+  }
+  var paperPage = false, pxPage = false;
+  var eachRule = function (fn) {
+    for (var s = 0; s < document.styleSheets.length; s++) {
+      var rs; try { rs = document.styleSheets[s].cssRules; } catch (e) { continue; }
+      for (var r = 0; r < rs.length; r++) {
+        fn(rs[r]);
+        if (rs[r].cssRules) for (var n = 0; n < rs[r].cssRules.length; n++) fn(rs[r].cssRules[n]);
+      }
+    }
+  };
+  eachRule(function (r) {
+    if (r.type !== 6) return;
+    var m = /\bsize\s*:\s*([^;}]+)/i.exec(r.cssText || '');
+    if (!m) return;
+    if (/\b(letter|a[3-5]|legal|ledger)\b/i.test(m[1])) paperPage = true;
+    if (/\d+(?:\.\d+)?px\b/i.test(m[1])) pxPage = true;
+  });
+  var signals = { paperPage: paperPage, pxPage: pxPage };
+
+  var pxVal = function (v) {
+    var m = /^(\d+(?:\.\d+)?)px$/.exec(v || ''); return m ? +m[1] : 0;
+  };
+  var authoredPx = function (el, prop) {
+    if (pxVal(el.style[prop])) return true;
+    var attr = el.getAttribute(prop);
+    if (attr && /^\d+$/.test(attr)) return true;
+    var hit = false;
+    eachRule(function (r) {
+      if (hit || r.type !== 1 || !r.style) return;
+      try { if (el.matches(r.selectorText) && pxVal(r.style[prop])) hit = true; } catch (e) {}
+    });
+    return hit;
+  };
+
+  var el = document.body, rootPxW = false;
+  for (;;) {
+    var kids = [];
+    for (var c = 0; c < el.children.length; c++) {
+      var t = el.children[c].tagName;
+      if (t !== 'SCRIPT' && t !== 'STYLE' && t !== 'TEMPLATE') kids.push(el.children[c]);
+    }
+    if (kids.length !== 1 || !(kids[0] instanceof HTMLElement)) break;
+    if (STAMP) el.setAttribute('data-om-frame-wrap', '');
+    el = kids[0];
+    rootPxW = authoredPx(el, 'width');
+    if (rootPxW) break;
+  }
+  if (!rootPxW) rootPxW = authoredPx(el, 'width');
+
+  // @page{size:letter} alone is a flowing doc; with a px-width root it's a
+  // fixed sheet pretending to be paper — fall through and size to render.
+  if (paperPage && !rootPxW) {
+    return { kind: 'paper-doc', source: 'inferred', doc: doc, signals: signals,
+      frames: [{ left: 0, top: 0, width: doc.width, height: doc.height }],
+      authored: [{ width: false, height: false }] };
+  }
+
+  var sx = window.scrollX || 0, sy = window.scrollY || 0;
+  var rectOf = function (e) {
+    var r = e.getBoundingClientRect();
+    var oy; try { oy = getComputedStyle(e).overflowY; } catch (err) {}
+    var h = oy === 'visible' ? Math.max(r.height, e.scrollHeight || 0) : r.height;
+    return { left: r.left + sx, top: r.top + sy, width: r.width, height: h };
+  };
+
+  // Multi-frame: ≥2 visible non-fixed children, each with authored px width
+  // AND height, all within ±2px of each other. Off unless the page opts in
+  // via data-om-multi-frame on the stop element — guards against card grids
+  // and pricing tables that match the geometry but aren't separate canvases.
+  if (el.hasAttribute('data-om-multi-frame')) {
+    var cands = [];
+    for (var k = 0; k < el.children.length; k++) {
+      var ch = el.children[k];
+      var cs; try { cs = getComputedStyle(ch); } catch (e) { continue; }
+      if (cs.display === 'none' || cs.visibility === 'hidden' || cs.position === 'fixed') continue;
+      var rc = rectOf(ch);
+      if (rc.width < 2 || rc.height < 2) continue;
+      if (!authoredPx(ch, 'width') || !authoredPx(ch, 'height')) continue;
+      cands.push(rc);
+    }
+    if (cands.length >= 2) {
+      var w0 = cands[0].width, h0 = cands[0].height, ok = true;
+      for (var q = 1; q < cands.length; q++)
+        if (Math.abs(cands[q].width - w0) > 2 || Math.abs(cands[q].height - h0) > 2) ok = false;
+      if (ok) return { kind: 'multi-frame', source: 'inferred', doc: doc, signals: signals,
+        frames: cands, authored: cands.map(function(){return{width:true,height:true}}) };
+    }
+  }
+
+  if (STAMP) el.setAttribute('data-om-frame', '');
+  return { kind: 'single-canvas', source: 'inferred', doc: doc, signals: signals,
+    frames: [rectOf(el)],
+    authored: [{ width: rootPxW, height: authoredPx(el, 'height') }] };
+})(); } catch (e) {}
+  var frame = null;
+  if (__m && __m.kind === 'single-canvas') {
+    var f = __m.frames && __m.frames[0];
+    if (f && f.width >= 200 && f.height >= 200) {
+      frame = f;
+      var fst = document.createElement('style');
+      fst.textContent = '@media print{@page{size:' + Math.ceil(f.width) + 'px ' +
+        Math.ceil(f.height) + 'px;margin:0}' +
+        'html,body,[data-om-frame-wrap]{padding:0!important;margin:0!important;background:none!important}' +
+        '[data-om-frame]{margin:0!important}}';
+      document.body.appendChild(fst);
+    }
+  }
+  // Relax break-inside on oversized elements. An element taller than a
+  // printable page can't honor break-inside: avoid — browsers either overflow
+  // it or push it whole to the next page, leaving a blank gap, then break it
+  // anyway at an arbitrary point. After the final layout (content revealed,
+  // animations jumped), find elements taller than a page that still compute
+  // break-inside: avoid and reset them to auto, so the browser breaks them at
+  // their children's boundaries instead (children keep their own avoid). PAGE_PX
+  // is a conservative portrait estimate at 96 CSS px/in — Letter/A4 usable
+  // height minus our 0.5in margins — so only clearly-oversized elements are
+  // touched and under-page elements still stay whole. Skipped for decks (slides
+  // are sized to the page) and for fixed-size canvases (frame set, or an author
+  // px-based @page) — runs as before for flowing docs on letter/A4.
+  try {
+    if (!ds && !frame && !(__m && __m.signals && __m.signals.pxPage)) {
+      const PAGE_PX = 1024;
+      // Our print defaults add a real @page margin only when the source has
+      // no @page of its own; computed style can't tell us (it reports screen
+      // media), so read the injected rule directly.
+      const defaults = document.querySelector('style[data-omelette-print-defaults]');
+      const pageInset = /@page\s*\{[^}]*margin/.test(defaults ? defaults.textContent || '' : '');
+      const SEL = 'section,article,figure,table,pre,blockquote,[class~="card" i],[class~="page" i],[class~="sheet" i]';
+      for (const el of document.body.querySelectorAll(SEL)) {
+        if (el instanceof HTMLElement && el.offsetHeight > PAGE_PX) {
+          el.setAttribute('data-om-oversized', '');
+          // Fake-paged docs simulate sheets with over-tall break-after:page
+          // boxes; honoring the break spills half-blank pages and ends a
+          // colored box mid-sheet. Flow them, and (only when we own the page
+          // inset) drop the redundant padding/background via the rule below.
+          const cs = getComputedStyle(el);
+          if (cs.breakAfter === 'page' || cs.pageBreakAfter === 'always') {
+            el.setAttribute('data-om-fakepage', '');
+          }
+        }
+      }
+      const ost = document.createElement('style');
+      ost.textContent = '@media print{' +
+        '[data-om-oversized]{break-inside:auto !important;page-break-inside:auto !important}' +
+        '[data-om-fakepage]{break-after:auto !important;page-break-after:auto !important}' +
+        (pageInset ? '[data-om-fakepage]{padding:0 !important;background:none !important}' : '') +
+        '}';
+      document.head.appendChild(ost);
+    }
+  } catch (e) {}
+  // macOS Preview renders Skia-PDF Luminosity soft-masks as opaque grey boxes;
+  // swap the CSS that triggers them for Preview-safe forms.
+  try {
+    for (const el of document.body.querySelectorAll('*')) {
+      const cs = getComputedStyle(el);
+
+      if (cs.boxShadow !== 'none' && cs.filter === 'none') {
+        const outs = [], kept = [];
+        for (const s of cs.boxShadow.split(/,(?![^(]*[)])/)) {
+          const t = s.trim();
+          const m = t.match(/^(rgba?[(][^)]+[)]) (-?[0-9.]+px) (-?[0-9.]+px) ([0-9.]+px) -?[0-9.]+px$/);
+          if (m && parseFloat(m[4]) > 0) outs.push('drop-shadow(' + m[2] + ' ' + m[3] + ' ' + m[4] + ' ' + m[1] + ')');
+          else kept.push(t);
+        }
+        if (outs.length) {
+          el.style.setProperty('filter', outs.join(' '), 'important');
+          el.style.setProperty('box-shadow', kept.join(', ') || 'none', 'important');
+        }
+      }
+
+      const mask = cs.maskImage && cs.maskImage !== 'none' ? cs.maskImage : cs.webkitMaskImage;
+      if (mask && mask !== 'none' && cs.filter === 'none') el.style.setProperty('filter', 'opacity(1)', 'important');
+    }
+  } catch (e) {}
+  setTimeout(() => { try { window.print(); } catch (e) {} }, 200);
+})();
+</script>
+</body>
+</html>

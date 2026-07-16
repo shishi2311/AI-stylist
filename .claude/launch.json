@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "ai-stylist-web",
+      "runtimeExecutable": "/Users/ishiii/development/flutter/bin/flutter",
+      "runtimeArgs": ["run", "-d", "web-server", "--web-port", "5641"],
+      "cwd": "/Users/ishiii/AI stylist/ai_stylist",
+      "port": 5641
+    }
+  ]
+}
